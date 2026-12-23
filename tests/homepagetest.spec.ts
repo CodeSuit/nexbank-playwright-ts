@@ -138,7 +138,7 @@ test.describe("NexBank Homepage Functional Suite (HOME-001 to HOME-038)", () => 
     page,
   }) => {
     await openHome(page);
-    await page.locator("#acess-your-acct").click();
+    await page.locator("//a[@id='acess-your-acct']").click();
     await expect(page).toHaveURL(/\/Public\/Login\.aspx/i);
   });
 
