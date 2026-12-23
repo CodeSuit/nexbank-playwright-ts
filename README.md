@@ -192,6 +192,8 @@ Reports and test results should not be committed to GitHub unless specifically r
 
 ## Author
 
+[![Playwright Tests](https://github.com/CodeSuit/nexbank-playwright-ts/actions/workflows/playwright.yml/badge.svg)](https://github.com/CodeSuit/nexbank-playwright-ts/actions/workflows/playwright.yml)
+
 **CodeSuit**
 
 GitHub: https://github.com/CodeSuit
