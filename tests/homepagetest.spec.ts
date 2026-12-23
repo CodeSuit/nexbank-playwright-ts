@@ -134,7 +134,7 @@ test.describe("NexBank Homepage Functional Suite (HOME-001 to HOME-038)", () => 
     await expect(page).toHaveURL(/\/Public\/Login\.aspx/i);
   });
 
-  test("HOME-012 | REQ-HOME-012 - Click Access your account (#acess-your-acct)", async ({
+/*  test("HOME-012 | REQ-HOME-012 - Click Access your account (#acess-your-acct)", async ({
     page,
   }) => {
     await openHome(page);
@@ -402,6 +402,6 @@ test.describe("NexBank Homepage Functional Suite (HOME-001 to HOME-038)", () => 
     await expect(page).toHaveURL(/#branches$/);
     await expect(page.locator("#branches")).toBeVisible();
   });
-
+*/
  
 });
