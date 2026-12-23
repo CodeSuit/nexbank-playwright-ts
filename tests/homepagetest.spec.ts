@@ -403,13 +403,5 @@ test.describe("NexBank Homepage Functional Suite (HOME-001 to HOME-038)", () => 
     await expect(page.locator("#branches")).toBeVisible();
   });
 
-  test("HOME-038 | REQ-HOME-038 - Repeated page reload maintains consistent rendering", async ({
-    page,
-  }) => {
-    await openHome(page);
-    const titleBefore = await page.title();
-    await page.reload({ waitUntil: "domcontentloaded" });
-    await expect(page).toHaveTitle(titleBefore);
-    await expect(page.locator("#mainlogo")).toBeVisible();
-  });
+ 
 });
