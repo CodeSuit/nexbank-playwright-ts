@@ -29,19 +29,6 @@ This project is being developed incrementally, with test scenarios added and mai
 
 The automation suite is being developed progressively.
 
-Planned testing areas include:
-
-- [x] Homepage validation
-- [ ] Login functionality
-- [ ] Registration functionality
-- [ ] Dashboard validation
-- [ ] Navigation testing
-- [ ] Form validation
-- [ ] Negative test scenarios
-- [ ] API testing
-- [ ] End-to-end workflows
-
-*Test coverage will be updated as automation scripts are implemented.*
 
 ## Prerequisites
 
@@ -118,9 +105,9 @@ nexbank-playwright-ts/
 │   └── registration.spec.ts
 │
 ├── pages/
-│   ├── HomePage.ts
-│   ├── LoginPage.ts
-│   └── RegistrationPage.ts
+│   
+│   
+│   
 │
 ├── test-data/
 │
