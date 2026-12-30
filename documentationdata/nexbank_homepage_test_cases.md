@@ -57,7 +57,7 @@ The code-behind calls `BindActiveBranches()` only when `!IsPostBack`. Its SQL qu
 
 | Test Case ID | Req ID | Title | Objective | Preconditions | Test Data | Steps | Expected Result | Actual Result | Priority | Automation | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| HOME-001 | REQ-HOME-001 | Open homepage | Verify homepage availability | Web application deployed; database available | GET ~/Public/Home.aspx | Open homepage URL | Homepage renders without an unhandled error | Not Executed | Critical | Candidate | Not Executed |
+| HOME-001 | REQ-HOME-001 | Open homepage | Verify homepage availability | Web application deployed; database available | GET ~/Public/Home.aspx | Open homepage URL | Homepage renders without an unhandled error |Executed | Critical | Vikas Pawar | Executed |
 | HOME-002 | REQ-HOME-002 | Verify page title | Verify browser title | Homepage loaded | N/A | Inspect document title | NexBank \| Banking with confidence | Not Executed | Low | Candidate | Not Executed |
 | HOME-003 | REQ-HOME-003 | Verify main logo | Check brand logo visibility | Homepage loaded | N/A | Inspect `#mainlogo` | Logo is visible with NexBank alternative text | Not Executed | Medium | Candidate | Not Executed |
 | HOME-004 | REQ-HOME-004 | Click NexBank logo | Verify home navigation | Homepage loaded | N/A | Click `#home-nav` | Navigates to `~/Public/Home.aspx` | Not Executed | High | Candidate | Not Executed |
