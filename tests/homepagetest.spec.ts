@@ -45,7 +45,12 @@ test("HOME-004: Verify home navigation", async ({ page }) => {
 
 test("HOME-005: Verify links on homepage", async ({ page }) => {
   await page.goto(baseURL); 
-  await page.locator("//a[@id='about']").click({ force: true });
+
+  await page.locator("//a[@id='home-nav']").click();
+  await expect(page).toHaveURL(baseURL + "Public/Home.aspx");
+  await page.goBack();
+
+  await page.locator("//a[@id='about']").click();
   await expect(page).toHaveURL(baseURL + "Public/About.aspx");
   await page.goBack();
 
@@ -55,6 +60,10 @@ test("HOME-005: Verify links on homepage", async ({ page }) => {
 
   await page.locator("//a[@id='acess-your-acct']").click({ force: true });
   await expect(page).toHaveURL(baseURL);
+  await page.goBack();
+
+  await page.locator("//a[@id='sign-in']").click();
+  await expect(page).toHaveURL(baseURL + "Public/Login.aspx");    
   await page.goBack();
 
 });
