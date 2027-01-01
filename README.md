@@ -266,12 +266,7 @@ Planned API validation includes:
 
 Test cases are assigned unique IDs to simplify execution, defect reporting, and tracking.
 
-Examples of existing homepage test identifiers:
-
-- `HOME-001` – Verify homepage availability
-- `HOME-002` – Verify homepage title
-- `HOME-003` – Verify homepage logo
-- `HOME-012` – Verify Access your account navigation
+| HomePage Test Cases | https://github.com/CodeSuit/nexbank-playwright-ts/blob/main/documentationdata/nexbank_homepage_test_cases.md |
 
 Suggested identifiers for additional modules:
 
