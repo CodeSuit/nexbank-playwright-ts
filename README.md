@@ -169,7 +169,7 @@ Reports and test results should not be committed to GitHub unless specifically r
 
 - [x] Project repository setup
 - [x] Playwright dependency setup
-- [ ] Homepage automation
+- [x] Homepage automation
 - [ ] Login automation
 - [ ] Page Object Model implementation
 - [ ] Registration automation
