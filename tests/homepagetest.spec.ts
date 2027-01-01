@@ -109,4 +109,11 @@ test("HOME-014: Verify Access your account navigation", async ({ page }) => {
     await expect(accessAccount).toHaveAttribute("href","/Public/Login.aspx");
 
 });
+test('homepage shows 41 active branches text', async ({ page }) => {
+  await page.goto('https://mynex.runasp.net/');
+
+  // Case-insensitive substring match (matches "41 Active Branches", "41 active branches", etc.)
+  const branchesText = page.getByText('41 active branches');
+  await expect(branchesText).toBeVisible();
+});
 

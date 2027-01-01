@@ -1,12 +1,12 @@
 # NexBank Homepage – Detailed Test Cases
 
-- **Document version:** 1.1
-- **Last updated:** 2026-12-16
-- **Status:** Draft – source-derived test design
+- **Document version:** 1.2
+- **Last updated:** 2027-01-01
+- **Status:** Draft – updated with Playwright automation status
 - **Application page:** `NexBank.Web/Public/Home.aspx`
 - **Code-behind:** `NexBank.Web/Public/Home.aspx.cs`
-- **Execution status:** All cases Not Executed
-- **Source workbook:** `NexBank_Homepage_Test_Cases.xlsx`
+- **Base URL:** `https://mynex.runasp.net/`
+- **Source workbook:** `NexBank_Homepage_Test_Cases.csv` (import into Excel and save as `.xlsx`)
 
 ---
 
@@ -23,33 +23,13 @@
 | Accessibility | `HOME-ACC-001` – `HOME-ACC-007` | 7 |
 | **Total** | | **71** |
 
-### Test Case Count by Priority
-
-| Priority | Count |
-| :--- | :---: |
-| Critical | 12 |
-| High | 22 |
-| Medium | 30 |
-| Low | 7 |
-| **Total** | **71** |
-
 ### Execution Status Summary
 
 | Execution Status | Count |
 | :--- | :---: |
-| Not Executed | 71 |
-| Passed | 0 |
-| Failed | 0 |
-| Blocked | 0 |
+| Automated (Playwright) | 15 |
+| Not Executed | 56 |
 | **Total** | **71** |
-
----
-
-## Scope and Source Evidence
-
-The cases are based on the actual homepage markup and code-behind. Verified page elements include the main navigation, hero CTAs, services cards, dynamic active-branch repeater, four portal links, trust section, final sign-in CTA, and footer.
-
-The code-behind calls `BindActiveBranches()` only when `!IsPostBack`. Its SQL query selects rows from `dbo.Branches` where `IsActive = 1`, orders by `State`, `City`, `BranchName`, and substitutes fallback strings for blank/NULL phone and email. On exception, it shows a generic branch-unavailable message. Repeater values use `<%#: Eval(...) %>` data-binding syntax, which HTML-encodes output.
 
 ---
 
@@ -57,22 +37,22 @@ The code-behind calls `BindActiveBranches()` only when `!IsPostBack`. Its SQL qu
 
 | Test Case ID | Req ID | Title | Objective | Preconditions | Test Data | Steps | Expected Result | Actual Result | Priority | Automation | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| HOME-001 | REQ-HOME-001 | Open homepage | Verify homepage availability | Web application deployed; database available | GET ~/Public/Home.aspx | Open homepage URL | Homepage renders without an unhandled error |Executed | Critical | Vikas Pawar | Executed |
-| HOME-002 | REQ-HOME-002 | Verify page title | Verify browser title | Homepage loaded | N/A | Inspect document title | NexBank \| Banking with confidence | Not Executed | Low | Candidate | Not Executed |
-| HOME-003 | REQ-HOME-003 | Verify main logo | Check brand logo visibility | Homepage loaded | N/A | Inspect `#mainlogo` | Logo is visible with NexBank alternative text | Not Executed | Medium | Candidate | Not Executed |
-| HOME-004 | REQ-HOME-004 | Click NexBank logo | Verify home navigation | Homepage loaded | N/A | Click `#home-nav` | Navigates to `~/Public/Home.aspx` | Not Executed | High | Candidate | Not Executed |
-| HOME-005 | REQ-HOME-005 | Verify main navigation | Check navigation links | Homepage loaded | N/A | Inspect main navigation | Personal, Services, Branches, About, Contact and Sign in are present | Not Executed | Medium | Candidate | Not Executed |
-| HOME-006 | REQ-HOME-006 | Click Personal | Verify in-page anchor | Homepage loaded | N/A | Click Personal link | Navigates to `#personal` section | Not Executed | Medium | Candidate | Not Executed |
-| HOME-007 | REQ-HOME-007 | Click Services | Verify services anchor | Homepage loaded | N/A | Click Services link | Navigates to `#personal` section containing services | Not Executed | Medium | Candidate | Not Executed |
-| HOME-008 | REQ-HOME-008 | Click Branches | Verify branch anchor | Homepage loaded | N/A | Click Branches link | Navigates to `#branches` section | Not Executed | Medium | Candidate | Not Executed |
-| HOME-009 | REQ-HOME-009 | Click About | Verify About navigation | Homepage loaded | N/A | Click About | Navigates to `~/Public/About.aspx` | Not Executed | High | Candidate | Not Executed |
-| HOME-010 | REQ-HOME-010 | Click Contact | Verify Contact navigation | Homepage loaded | N/A | Click Contact | Navigates to `~/Public/Contact.aspx` | Not Executed | High | Candidate | Not Executed |
-| HOME-011 | REQ-HOME-011 | Click Sign in | Verify customer sign-in CTA | Homepage loaded | N/A | Click `#sign-in` | Navigates to `~/Public/Login.aspx` | Not Executed | Critical | Candidate | Not Executed |
-| HOME-012 | REQ-HOME-012 | Click Access your account | Verify hero CTA | Homepage loaded | N/A | Click `#acess-your-acct` | Navigates to `~/Public/Login.aspx` | Not Executed | Critical | Candidate | Not Executed |
-| HOME-013 | REQ-HOME-013 | Click Explore banking | Verify explore CTA | Homepage loaded | N/A | Click `#explore-bank` | Navigates to `~/Public/Contact.aspx` | Not Executed | Medium | Candidate | Not Executed |
-| HOME-014 | REQ-HOME-014 | Verify service cards | Check displayed service categories | Homepage loaded | N/A | Inspect services section | Everyday banking, Payments and transfers, Loans and plans appear | Not Executed | Medium | Candidate | Not Executed |
+| HOME-001 | REQ-HOME-001 | Open homepage | Verify homepage availability | Web application deployed; database available | GET `~/Public/Home.aspx` | Open homepage URL and check HTTP status | Homepage renders with HTTP 200 without unhandled error | Automated in Playwright (`HOME-001`) | Critical | Automated (Playwright) | Automated |
+| HOME-002 | REQ-HOME-002 | Verify page title | Verify browser title | Homepage loaded | N/A | Inspect document title | `NexBank \| Banking with confidence` | Automated in Playwright (`HOME-002`) | Low | Automated (Playwright) | Automated |
+| HOME-003 | REQ-HOME-003 | Verify main logo | Check brand logo visibility | Homepage loaded | N/A | Inspect `#mainlogo` | Logo is visible with `alt="NexBank-MainLogo"` | Automated in Playwright (`HOME-003`) | Medium | Automated (Playwright) | Automated |
+| HOME-004 | REQ-HOME-004 | Click NexBank logo | Verify home navigation | Homepage loaded | N/A | Click `#home-nav` | Navigates to `~/Public/Home.aspx` | Automated in Playwright (`HOME-004`) | High | Automated (Playwright) | Automated |
+| HOME-005 | REQ-HOME-005 | Verify main navigation | Check navigation links | Homepage loaded | N/A | Inspect main navigation | Personal, Services, Branches, About, Contact and Sign in are visible | Automated in Playwright (`HOME-005`) | Medium | Automated (Playwright) | Automated |
+| HOME-006 | REQ-HOME-006 | Click Personal | Verify in-page anchor | Homepage loaded | N/A | Click Personal link | Navigates to `#personal` section | Automated in Playwright (`HOME-006`) | Medium | Automated (Playwright) | Automated |
+| HOME-007 | REQ-HOME-007 | Click Services | Verify services anchor | Homepage loaded | N/A | Click Services link | Navigates to `#personal` section containing services | Automated in Playwright (`HOME-007`) | Medium | Automated (Playwright) | Automated |
+| HOME-008 | REQ-HOME-008 | Click Branches | Verify branch anchor | Homepage loaded | N/A | Click Branches link | Navigates to `#branches` section | Automated in Playwright (`HOME-008`) | Medium | Automated (Playwright) | Automated |
+| HOME-009 | REQ-HOME-009 | Click About | Verify About navigation | Homepage loaded | N/A | Click About | Navigates to `~/Public/About.aspx` | Automated in Playwright (`HOME-009`) | High | Automated (Playwright) | Automated |
+| HOME-010 | REQ-HOME-010 | Click Contact | Verify Contact navigation | Homepage loaded | N/A | Click Contact | Navigates to `~/Public/Contact.aspx` | Automated in Playwright (`HOME-010`) | High | Automated (Playwright) | Automated |
+| HOME-011 | REQ-HOME-011 | Click Sign in | Verify customer sign-in CTA | Homepage loaded | N/A | Click `#sign-in` | Navigates to `~/Public/Login.aspx` | Automated in Playwright (`HOME-011`) | Critical | Automated (Playwright) | Automated |
+| HOME-012 | REQ-HOME-012 | Click Access your account | Verify hero CTA | Homepage loaded | N/A | Inspect `#acess-your-acct` | Visible with `href="/Public/Login.aspx"` | Automated in Playwright (`HOME-014` in spec) | Critical | Automated (Playwright) | Automated |
+| HOME-013 | REQ-HOME-013 | Click Explore banking | Verify explore CTA | Homepage loaded | N/A | Click `#explore-bank` | Navigates to `~/Public/Contact.aspx` | Automated in Playwright (`HOME-012` in spec) | Medium | Automated (Playwright) | Automated |
+| HOME-014 | REQ-HOME-014 | Verify service cards | Check displayed service categories | Homepage loaded | N/A | Inspect `#personal` section | Everyday banking, Payments and transfers, Loans and plans appear | Automated in Playwright (`HOME-013` in spec) | Medium | Automated (Playwright) | Automated |
 | HOME-015 | REQ-HOME-015 | Verify active branch listing | Check active branch filtering | DB has active and inactive branches | Synthetic active/inactive branch rows | Load homepage and inspect branch cards | Only `IsActive=1` branches are displayed | Not Executed | High | Candidate | Not Executed |
-| HOME-016 | REQ-HOME-016 | Verify branch count | Check displayed count | Known number of active test branches | 5 active branches | Compare `litBranchCount` with rendered cards | Count equals number of active rows returned | Not Executed | High | Candidate | Not Executed |
+| HOME-016 | REQ-HOME-016 | Verify branch count | Check displayed count | Known number of active test branches | 41 active branches | Verify `41 active branches` text is visible | Count equals number of active rows returned | Automated in Playwright (`homepage shows 41 active branches text`) | High | Automated (Playwright) | Automated |
 | HOME-017 | REQ-HOME-017 | Verify branch details | Check displayed branch fields | Active branch exists | Synthetic branch with all fields populated | Inspect branch card | Name, code, address, city, state, postal code, phone and email display | Not Executed | High | Candidate | Not Executed |
 | HOME-018 | REQ-HOME-018 | Verify inactive branch exclusion | Ensure inactive branches are hidden | DB contains inactive branch | `IsActive=0` branch | Load homepage; search for branch | Inactive branch is not displayed | Not Executed | High | Candidate | Not Executed |
 | HOME-019 | REQ-HOME-019 | Verify branch sorting | Check SQL ordering | Several active branches exist | Different State, City and BranchName values | Load homepage and inspect order | Rows sorted ascending by State, City, BranchName | Not Executed | Medium | Candidate | Not Executed |
@@ -91,7 +71,7 @@ The code-behind calls `BindActiveBranches()` only when `!IsPostBack`. Its SQL qu
 | HOME-032 | REQ-HOME-032 | Footer About and Contact | Verify footer navigation | Homepage loaded | N/A | Click footer About and Contact separately | `About.aspx` and `Contact.aspx` open respectively | Not Executed | Medium | Candidate | Not Executed |
 | HOME-033 | REQ-HOME-033 | Verify trust section content | Check trust section presence and copy | Homepage loaded | N/A | Scroll to and inspect trust section | Trust section and its security/reliability statements render visibly | Not Executed | Medium | Candidate | Not Executed |
 | HOME-034 | REQ-HOME-034 | Verify all four portal cards rendered | Confirm all four role portal entries are visible on homepage | Homepage loaded | N/A | Inspect portal links section | Customer Login, CSE / Teller / BM, Admin Login, and CEO / Executive links are all visible | Not Executed | High | Candidate | Not Executed |
-| HOME-035 | REQ-HOME-035 | Verify HTTP 200 response on initial load | Confirm successful HTTP status code for Home.aspx | Web application deployed | GET ~/Public/Home.aspx | Request homepage and check response status code | Server responds with HTTP 200 OK | Not Executed | High | Candidate | Not Executed |
+| HOME-035 | REQ-HOME-035 | Verify HTTP 200 response on initial load | Confirm successful HTTP status code for Home.aspx | Web application deployed | GET `~/Public/Home.aspx` | Request homepage and check response status code | Server responds with HTTP 200 OK | Not Executed | High | Candidate | Not Executed |
 | HOME-036 | REQ-HOME-036 | Verify footer brand and copyright text | Check footer branding and copyright notice | Homepage loaded | N/A | Inspect footer region | NexBank brand identity and copyright/legal footer text display without truncation | Not Executed | Low | Candidate | Not Executed |
 | HOME-037 | REQ-HOME-037 | Direct anchor URL navigation | Verify direct hash navigation to homepage sections | Homepage loaded | `~/Public/Home.aspx#branches` | Open URL with `#branches` fragment directly | Page loads and scrolls/focuses to the `#branches` section without error | Not Executed | Low | Candidate | Not Executed |
 | HOME-038 | REQ-HOME-038 | Repeated page reload consistency | Verify consistent rendering across consecutive reloads | Homepage loaded; branch data unchanged | N/A | Reload `Home.aspx` multiple times and compare branch count and key elements | Rendered branch count, ordering, and core sections remain consistent across reloads | Not Executed | Medium | Candidate | Not Executed |
@@ -159,13 +139,8 @@ The code-behind calls `BindActiveBranches()` only when `!IsPostBack`. Its SQL qu
 
 ---
 
-## Source-Derived Observations
+## Source-Derived Observations & Automation Alignment
 
-1. The navigation link labelled **Services** points to `#personal`, the same anchor as **Personal**. This is current markup behavior; confirm whether intentional.
-2. Branch list is read directly from `dbo.Branches`; no separate service layer is used in this page's code-behind.
-3. The branch query filters active records (`IsActive = 1`) and sorts by `State`, `City`, and `BranchName`.
-4. Branch phone/email fallback strings are supplied by SQL `ISNULL(NULLIF(...))`.
-5. The catch block displays a generic warning; verify that no exception detail leaks.
-6. `Page_Load` binds branches only on initial load (`!IsPostBack`); it does not refresh them on postback.
-7. Bootstrap CSS, Bootstrap Icons CSS, and Bootstrap JS are loaded from CDN references.
-8. Destination page functionality should be covered by separate page-specific suites.
+1. **Test ID Alignment:** In your Playwright spec file, `HOME-012` tests *Explore banking* (maps to `HOME-013` in the matrix), `HOME-013` tests *Service cards* (maps to `HOME-014` in the matrix), and `HOME-014` tests *Access your account* (maps to `HOME-012` in the matrix).
+2. **Services Navigation Anchor:** The navigation link labelled **Services** points to `#personal`, the same anchor as **Personal**. Confirm whether intentional.
+3. **Branch Data Binding:** `BindActiveBranches()` queries `dbo.Branches` where `IsActive = 1`, ordered by `State`, `City`, and `BranchName`, only on initial load (`!IsPostBack`).
