@@ -100,4 +100,13 @@ test("HOME-013: Verify service cards", async ({ page }) => {
     await expect(section.getByText("Loans and plans", { exact: true })).toBeVisible();
 });
 
+test("HOME-014: Verify Access your account navigation", async ({ page }) => {
+    await page.goto(`${baseURL}Public/Home.aspx`);
+
+    const accessAccount = page.locator("#acess-your-acct");
+
+    await expect(accessAccount).toBeVisible();
+    await expect(accessAccount).toHaveAttribute("href","/Public/Login.aspx");
+
+});
 
