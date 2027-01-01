@@ -266,7 +266,8 @@ Planned API validation includes:
 
 Test cases are assigned unique IDs to simplify execution, defect reporting, and tracking.
 
-- **HomePage Test Cases:**https://github.com/CodeSuit/nexbank-playwright-ts/blob/main/documentationdata/HomePageTestCases.md 
+- **HomePage Test Cases:** documentationdata/HomePageTestCases.md
+
 
 Suggested identifiers for additional modules:
 
