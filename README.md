@@ -266,12 +266,8 @@ Planned API validation includes:
 
 Test cases are assigned unique IDs to simplify execution, defect reporting, and tracking.
 
-<<<<<<< HEAD
--**HomePage Test Cases:** [documentationdata/HomePageTestCases.md](./documentationdata/HomePageTestCases.md) 
-=======
-- **HomePage Test Cases:** documentationdata/HomePageTestCases.md
 
->>>>>>> 8ae056315f34e30c14550cac0b89ca7d37c236d2
+-**HomePage Test Cases:** [documentationdata/HomePageTestCases.md](./documentationdata/HomePageTestCases.md) 
 
 Suggested identifiers for additional modules:
 
